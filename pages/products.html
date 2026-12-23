@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sản phẩm — 3TX Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header sticky-top">
+    <nav class="navbar py-2" aria-label="Điều hướng chính">
+      <div class="container d-flex align-items-center justify-content-between gap-2">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark m-0" href="index.html">
+          <span class="brand-badge" aria-hidden="true">3</span>
+          <span>3TX <span class="text-primary">Store</span></span>
+        </a>
+
+        <form class="header-search d-none d-md-flex flex-grow-1 mx-lg-4" style="max-width: 340px;" role="search" action="products.html" method="get">
+          <label for="headerSearchInput" class="visually-hidden">Tìm điện thoại, laptop</label>
+          <input id="headerSearchInput" name="q" class="form-control form-control-sm" type="search" placeholder="Tìm điện thoại, laptop...">
+        </form>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="login.html" class="btn btn-sm btn-outline-3tx">Tài khoản</a>
+          <a href="cart.html" class="btn btn-sm btn-primary-3tx text-nowrap">Giỏ hàng (1)</a>
+          <button class="btn btn-sm btn-outline-3tx px-2 d-inline-flex align-items-center justify-content-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteDrawer" aria-controls="siteDrawer" aria-label="Mở menu">
+            <span class="navbar-toggler-icon" style="width: 1.25rem; height: 1.25rem;"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="siteDrawer" aria-labelledby="siteDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h6 fw-bold mb-0" id="siteDrawerLabel">Menu</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng menu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-4">
+      <div>
+        <div class="small fw-bold text-primary text-uppercase mb-2">Khám phá</div>
+        <div class="list-group list-group-flush">
+          <a href="index.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0"><span>Trang chủ</span><span>→</span></a>
+          <a href="products.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0"><span>Sản phẩm</span><span>→</span></a>
+          <a href="contact.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0"><span>Liên hệ</span><span>→</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="small fw-bold text-primary text-uppercase mb-2">Tài khoản</div>
+        <div class="list-group list-group-flush">
+          <a href="cart.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0"><span>Giỏ hàng (1)</span><span>→</span></a>
+          <a href="login.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0"><span>Đăng nhập</span><span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="py-4">
+    <div class="container">
+      <nav class="breadcrumb-bar mb-2" aria-label="Đường dẫn trang">
+        <ol class="breadcrumb mb-0 text-uppercase">
+          <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Sản phẩm</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Khám phá thiết bị</h1>
+          <p class="text-secondary mb-0">Điện thoại và laptop từ 5 thương hiệu.</p>
+        </div>
+        <div id="productCount" class="fw-semibold">Hiển thị 10 thiết bị</div>
+      </div>
+
+      <div class="row g-4">
+        <aside class="col-12 col-lg-3">
+          <div class="filter-card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h6 fw-bold mb-0">Bộ lọc</h2>
+              <button id="resetFilterBtn" type="button" class="btn btn-link btn-sm text-decoration-none p-0">Đặt lại</button>
+            </div>
+
+            <div class="mb-3">
+              <div class="small fw-semibold text-secondary mb-1">LOẠI THIẾT BỊ</div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="fPhone" data-filter-type="phone">
+                <label class="form-check-label" for="fPhone">Điện thoại</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="fLaptop" data-filter-type="laptop">
+                <label class="form-check-label" for="fLaptop">Laptop</label>
+              </div>
+            </div>
+
+            <div>
+              <div class="small fw-semibold text-secondary mb-1">THƯƠNG HIỆU</div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bApple" data-filter-brand="Apple">
+                <label class="form-check-label" for="bApple">Apple</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bSamsung" data-filter-brand="Samsung">
+                <label class="form-check-label" for="bSamsung">Samsung</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bDell" data-filter-brand="Dell">
+                <label class="form-check-label" for="bDell">Dell</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bAsus" data-filter-brand="Asus">
+                <label class="form-check-label" for="bAsus">Asus</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bXiaomi" data-filter-brand="Xiaomi">
+                <label class="form-check-label" for="bXiaomi">Xiaomi</label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="col-12 col-lg-9">
+          <div id="productGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Apple" data-price="27990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/iphone-16-pro.webp" alt="iPhone 16 Pro" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>iPhone 16 Pro</span>'"></div>
+                <span class="product-brand">APPLE</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">iPhone 16 Pro</h3>
+                <p class="small text-secondary mb-2">256 GB · 6,3 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">27.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Samsung" data-price="19990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/galaxy-s25.webp" alt="Galaxy S25" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Galaxy S25</span>'"></div>
+                <span class="product-brand">SAMSUNG</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Galaxy S25</h3>
+                <p class="small text-secondary mb-2">256 GB · 6,2 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">19.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="laptop" data-brand="Dell" data-price="31490000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/dell-xps-13.webp" alt="XPS 13" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>XPS 13</span>'"></div>
+                <span class="product-brand">DELL</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">XPS 13</h3>
+                <p class="small text-secondary mb-2">Core Ultra · 16 GB</p>
+                <div class="mt-auto"><div class="product-price mb-2">31.490.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="laptop" data-brand="Asus" data-price="23990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/zenbook-14.webp" alt="Zenbook 14" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Zenbook 14</span>'"></div>
+                <span class="product-brand">ASUS</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Zenbook 14</h3>
+                <p class="small text-secondary mb-2">OLED · 16 GB</p>
+                <div class="mt-auto"><div class="product-price mb-2">23.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Xiaomi" data-price="17990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/xiaomi-15.webp" alt="Xiaomi 15" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Xiaomi 15</span>'"></div>
+                <span class="product-brand">XIAOMI</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Xiaomi 15</h3>
+                <p class="small text-secondary mb-2">512 GB · 6,36 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">17.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Apple" data-price="22990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/iphone-16.webp" alt="iPhone 16" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>iPhone 16</span>'"></div>
+                <span class="product-brand">APPLE</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">iPhone 16</h3>
+                <p class="small text-secondary mb-2">128 GB · 6,1 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">22.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Samsung" data-price="33990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/galaxy-s25-ultra.webp" alt="Galaxy S25 Ultra" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Galaxy S25 Ultra</span>'"></div>
+                <span class="product-brand">SAMSUNG</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Galaxy S25 Ultra</h3>
+                <p class="small text-secondary mb-2">256 GB · 6,9 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">33.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="laptop" data-brand="Apple" data-price="26990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/macbook-air-m3.webp" alt="MacBook Air 13 M3" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>MacBook Air 13 M3</span>'"></div>
+                <span class="product-brand">APPLE</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">MacBook Air 13 M3</h3>
+                <p class="small text-secondary mb-2">M3 · 16 GB</p>
+                <div class="mt-auto"><div class="product-price mb-2">26.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="laptop" data-brand="Asus" data-price="14990000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/vivobook-15.webp" alt="Vivobook 15" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Vivobook 15</span>'"></div>
+                <span class="product-brand">ASUS</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Vivobook 15</h3>
+                <p class="small text-secondary mb-2">Core i5 · 16 GB</p>
+                <div class="mt-auto"><div class="product-price mb-2">14.990.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="product-card p-3 h-100 d-flex flex-column" data-type="phone" data-brand="Xiaomi" data-price="7490000">
+                <div class="product-img-wrap mb-3"><img src="../assets/images/redmi-note-14-pro.webp" alt="Redmi Note 14 Pro" onerror="this.parentElement.innerHTML='<span class=\'small text-secondary\'>Redmi Note 14 Pro</span>'"></div>
+                <span class="product-brand">XIAOMI</span>
+                <h3 class="h6 fw-bold mt-1 mb-1">Redmi Note 14 Pro</h3>
+                <p class="small text-secondary mb-2">256 GB · 6,67 inch</p>
+                <div class="mt-auto"><div class="product-price mb-2">7.490.000 ₫</div><a href="product-detail.html" class="small fw-semibold text-primary text-decoration-none">Xem chi tiết →</a></div>
+              </article>
+            </div>
+          </div>
+
+          <div id="emptyFilterState" class="surface-card p-4 text-center text-secondary mt-3 d-none">
+            Không tìm thấy thiết bị phù hợp với bộ lọc hiện tại.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer pt-5 pb-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between gap-3 small">
+        <span><strong class="text-white">3TX Store</strong> · Giới thiệu · <a href="contact.html">Liên hệ</a> · Chính sách bảo hành · Giao hàng</span>
+        <span>© 2026 3TX Store</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTopBtn" type="button" class="btn btn-primary-3tx shadow back-to-top" aria-label="Lên đầu trang">↑</button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>
